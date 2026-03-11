@@ -1,0 +1,40 @@
+overlap: True
+random_seed: 1
+curr_step: 1
+task: 7-4
+gpu_ids: [0, 1]
+ckpt: None
+amp: True
+data_root: /path/to/Dresden
+unknown: False
+ddpm_root: ./generated-512
+generate: True
+lamb: 1.0
+contrastive_learning: True
+use_KD_layer_weight: True
+
+train:
+  MBS: True
+  weight_transfer: True
+  distill_args: 25
+  backbone: vit_b_16 # mit_b2 or vit_b_16
+  train_epochs: 50
+  log_iters: 50
+  crop_val: True
+  loss_type: 'ce_loss'
+  pseudo_thresh: 0.7
+
+dataset:
+  name: dresden
+  data_root: /path/to/Dresden
+  crop_size: 256
+  resize_range: [256, 1024]
+  rescale_range: [0.5, 2.0]
+  ignore_index: 255
+  batch_size: 16
+  val_batch_size: 4
+
+optimizer:
+  learning_rate: 0.0001
+  inc_lr: 0.1
+  weight_decay: 1e-5

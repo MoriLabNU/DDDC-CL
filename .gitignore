@@ -1,0 +1,30 @@
+# Model checkpoints and weights
+checkpoints/
+*.pth
+*.pt
+
+# Generated images
+generated-*/
+
+# Training outputs
+logs/
+eval/
+eval_backup/
+runs/
+wandb/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
